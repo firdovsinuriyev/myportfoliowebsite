@@ -334,73 +334,18 @@ p {
 }
 
 .profile-frame {
+  aspect-ratio: 1 / 1;
   padding: 7px;
   border: 2px dashed #527b79;
   background: #f3f1d9;
 }
 
-.photo-placeholder {
-  position: relative;
-  display: flex;
-  min-height: 205px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  overflow: hidden;
-  color: #315c69;
-  background:
-    linear-gradient(0deg, transparent 0 69%, rgba(255, 255, 255, 0.4) 69% 71%, transparent 71%),
-    linear-gradient(180deg, #9dd5e3 0 55%, #cfe7bc 55% 100%);
-  font-family: var(--mono);
-  font-size: 0.61rem;
-  line-height: 1.65;
-  letter-spacing: 0.04em;
-  text-align: center;
-}
-
-.photo-placeholder::before,
-.photo-placeholder::after {
-  position: absolute;
-  right: -15%;
-  bottom: -30%;
-  left: -15%;
-  height: 60%;
-  background: #78b95f;
-  clip-path: polygon(0 28%, 14% 28%, 14% 18%, 25% 18%, 25% 9%, 42% 9%, 42% 0, 60% 0, 60% 13%, 77% 13%, 77% 25%, 100% 25%, 100% 100%, 0 100%);
-  content: "";
-}
-
-.photo-placeholder::after {
-  right: 30%;
-  bottom: -39%;
-  left: -28%;
-  height: 64%;
-  background: #93c978;
-}
-
-.photo-sun,
-.photo-icon,
-.photo-placeholder > span:last-child {
-  position: relative;
-  z-index: 1;
-}
-
-.photo-sun {
-  margin-bottom: -11px;
-  color: #f2d371;
-  font-size: 1.35rem;
-}
-
-.photo-icon {
-  display: grid;
-  width: 61px;
-  height: 61px;
-  place-items: center;
-  border: 3px solid #527b79;
-  color: #376a7d;
-  background: #f7f3db;
-  font-size: 2rem;
+.profile-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .profile-caption {
@@ -1193,10 +1138,6 @@ p {
 
   .profile-card {
     width: min(78%, 258px);
-  }
-
-  .photo-placeholder {
-    min-height: 170px;
   }
 
   .window-status {
