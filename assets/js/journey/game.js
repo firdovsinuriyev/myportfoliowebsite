@@ -24,8 +24,6 @@ export function openGame(stopId, onWin, onClose) {
     throw new Error("The journey mount is missing.");
   }
 
-  const languageButton = root.querySelector(".j-language [data-language].is-active");
-  const language = languageButton?.dataset.language === "az" ? "az" : "en";
   const previousFocus = document.activeElement;
   const overlay = document.createElement("div");
   overlay.className = "j-game-overlay";
@@ -40,7 +38,7 @@ export function openGame(stopId, onWin, onClose) {
   bar.className = "j-game-bar";
   const windowTitle = document.createElement("span");
   windowTitle.id = "j-game-window-title";
-  windowTitle.textContent = `Nostalgia — ${stop.label}`;
+  windowTitle.textContent = stop.label.charAt(0) + stop.label.slice(1).toLowerCase();
   const closeButton = document.createElement("button");
   closeButton.className = "j-game-close";
   closeButton.type = "button";
@@ -50,11 +48,6 @@ export function openGame(stopId, onWin, onClose) {
 
   const content = document.createElement("div");
   content.className = "j-game-content";
-
-  const intro = document.createElement("div");
-  intro.className = "j-game-intro";
-  intro.setAttribute("aria-hidden", "true");
-  intro.textContent = "Nostalgia";
 
   const board = document.createElement("div");
   board.className = `j-game-board${stop.pairs.length === 3 ? " is-three-pairs" : ""}`;
@@ -75,7 +68,7 @@ export function openGame(stopId, onWin, onClose) {
   hero.src = "assets/images/pixel-firdovsi-small.png";
   hero.alt = "Pixel-art Firdovsi";
   lower.append(chalkboard, hero);
-  content.append(intro, board, lower);
+  content.append(board, lower);
   windowPanel.append(bar, content);
   overlay.append(windowPanel);
 
@@ -117,10 +110,12 @@ export function openGame(stopId, onWin, onClose) {
     const [first, second] = flippedCards;
     first.button.classList.add("is-matched");
     second.button.classList.add("is-matched");
+    first.button.classList.remove("is-flipped");
+    second.button.classList.remove("is-flipped");
     first.button.disabled = true;
     second.button.disabled = true;
     const fact = document.createElement("li");
-    fact.textContent = `✔ ${first.pair.text[language]}`;
+    fact.textContent = `✔ ${first.pair.text}`;
     facts.append(fact);
     matchedPairs += 1;
     flippedCards = [];

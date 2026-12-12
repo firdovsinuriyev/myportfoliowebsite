@@ -43,9 +43,6 @@ if (root) {
     <div class="journey-window window-panel">
       <div class="window-bar">
         <span class="window-app"><span class="app-dot"></span> firdovsi-journey.exe</span>
-        <button class="j-language" type="button" aria-label="Change language">
-          <span data-language="en" class="is-active">EN</span><span aria-hidden="true"> | </span><span data-language="az">az</span>
-        </button>
       </div>
       <div class="j-stage" aria-label="A pixel-art journey through the author's milestones">
         <div class="j-hud" aria-live="polite"><span aria-hidden="true">★</span> <span class="j-score">0</span>/5</div>
@@ -89,10 +86,8 @@ if (root) {
   const title = root.querySelector(".j-card-title");
   const text = root.querySelector(".j-card-text");
   const speech = root.querySelector(".j-speech");
-  const languageButton = root.querySelector(".j-language");
   const autoButton = root.querySelector(".j-auto");
   const enterButton = root.querySelector(".j-enter");
-  let language = "en";
   let activeStop = null;
   let rideActive = false;
   let rideHeadingBack = false;
@@ -105,16 +100,16 @@ if (root) {
     title.textContent = stop.label;
     const completed = completedGames.has(stop.id);
     text.textContent = completed
-      ? stop.pairs.map((pair) => pair.text[language]).join(" • ")
-      : stop.text[language];
-    speech.textContent = completed ? "You win!" : stop.bubble[language];
-    speech.hidden = completed ? false : !stop.bubble[language];
+      ? stop.pairs.map((pair) => pair.text).join(" • ")
+      : stop.text;
+    speech.textContent = completed ? "You win!" : stop.bubble;
+    speech.hidden = completed ? false : !stop.bubble;
     enterButton.hidden = !stop.game || completed;
     enterButton.dataset.stopId = stop.id;
   };
 
   const updateTaxiCard = () => {
-    const copy = taxiRideText[language][rideHeadingBack ? "return" : "outbound"];
+    const copy = taxiRideText[rideHeadingBack ? "return" : "outbound"];
     title.textContent = copy.title;
     text.textContent = copy.text;
     speech.hidden = true;
@@ -160,19 +155,6 @@ if (root) {
     },
     onVisit(stop) {
       root.querySelector(`[data-stop-chip="${stop.id}"]`)?.classList.add("is-visited");
-    }
-  });
-
-  languageButton.addEventListener("click", () => {
-    language = language === "en" ? "az" : "en";
-    languageButton.querySelectorAll("[data-language]").forEach((item) => {
-      item.classList.toggle("is-active", item.dataset.language === language);
-    });
-
-    if (rideActive) {
-      updateTaxiCard();
-    } else if (activeStop) {
-      updateStop(activeStop);
     }
   });
 
