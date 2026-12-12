@@ -10,7 +10,6 @@ if (companion) {
   const bubble = companion.querySelector(".companion-bubble");
   const revealTarget = document.querySelector(".home-who");
   const footer = document.querySelector(".site-footer");
-  const callToAction = document.querySelector(".home-cta");
   const saySections = Array.from(document.querySelectorAll("[data-say]"));
   let isVisible = false;
   let frameId = 0;
@@ -56,50 +55,6 @@ if (companion) {
         bubble.classList.add("is-popping");
       }
     }
-
-    let companionBottom = viewportHeight - 16;
-    const footerTop = footer.getBoundingClientRect().top;
-
-    if (footerTop < companionBottom) {
-      companionBottom = footerTop - 7;
-    }
-
-    const companionBounds = companion.getBoundingClientRect();
-    const bubbleBounds = bubble.getBoundingClientRect();
-    const bubbleTopOffset = bubbleBounds.top - companionBounds.top;
-    const bubbleBottomOffset = bubbleBounds.bottom - companionBounds.top;
-    const buttons = Array.from(callToAction.querySelectorAll("a"));
-    let bubbleLift = 0;
-    let overlappingButton;
-
-    do {
-      overlappingButton = buttons.find((button) => {
-        const bounds = button.getBoundingClientRect();
-        const overlapsHorizontally = bubbleBounds.left < bounds.right && bubbleBounds.right > bounds.left;
-        const bubbleTop =
-          companionBottom - companionBounds.height + bubbleTopOffset + bubbleLift;
-        const bubbleBottom =
-          companionBottom - companionBounds.height + bubbleBottomOffset + bubbleLift;
-        const overlapsVertically =
-          bubbleTop < bounds.bottom && bubbleBottom > bounds.top;
-
-        return overlapsHorizontally && overlapsVertically;
-      });
-
-      if (overlappingButton) {
-        const buttonTop = overlappingButton.getBoundingClientRect().top;
-        const bubbleBottom =
-          companionBottom - companionBounds.height + bubbleBottomOffset + bubbleLift;
-        bubbleLift = Math.min(
-          bubbleLift,
-          buttonTop - 8 - bubbleBottom
-        );
-      }
-    } while (overlappingButton);
-
-    companionBottom = Math.max(8, companionBottom);
-    companion.style.bottom = `${viewportHeight - companionBottom}px`;
-    bubble.style.setProperty("--companion-bubble-lift", `${bubbleLift}px`);
   };
 
   const scheduleCompanionUpdate = () => {

@@ -577,7 +577,7 @@ p {
   flex-wrap: wrap;
   margin-top: 32px;
   margin-bottom: 50px;
-  padding-bottom: 64px;
+  padding-bottom: 190px;
 }
 
 .project-grid {
@@ -2523,22 +2523,23 @@ input {
 }
 
 .home-companion {
-  position: fixed;
+  position: sticky;
   z-index: 40;
-  right: clamp(8px, 2vw, 16px);
-  bottom: 16px;
+  top: calc(100vh - 190px);
+  bottom: 12px;
   display: flex;
   align-items: flex-end;
   gap: 8px;
+  width: max-content;
   max-width: calc(100vw - 16px);
+  margin: 0 0 -20px auto;
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
   transform: translateY(24px);
   transition:
     opacity 350ms ease,
-    transform 350ms ease,
-    visibility 0s linear 350ms;
+    transform 350ms ease;
 }
 
 .home-companion.is-visible {
@@ -2576,7 +2577,6 @@ input {
   font-size: 14px;
   line-height: 1.55;
   overflow-wrap: anywhere;
-  translate: 0 var(--companion-bubble-lift, 0px);
 }
 
 .companion-bubble::after {
@@ -2606,15 +2606,21 @@ input {
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 600px) {
   .home-companion {
-    right: 8px;
-    bottom: 12px;
+    max-width: calc(100vw - 12px);
   }
 
   .home-companion .floating-character {
-    width: 52px;
-    flex-basis: 52px;
+    width: 44px;
+    flex-basis: 44px;
+  }
+
+  .companion-bubble {
+    flex-basis: 120px;
+    max-width: 120px;
+    padding: 6px;
+    font-size: 12px;
   }
 }
 
