@@ -2640,6 +2640,24 @@ input {
   }
 }
 
+@media (min-width: 601px) {
+  .page-cta.home-cta {
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding-top: 10px;
+    padding-bottom: 35px;
+  }
+
+  .page-cta.home-cta .button {
+    min-width: 0;
+    min-height: 56px;
+    flex: 0 1 auto;
+    padding-right: 20px;
+    padding-left: 20px;
+    font-size: clamp(14px, 1.3vw, 17px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-companion {
     transform: none;
