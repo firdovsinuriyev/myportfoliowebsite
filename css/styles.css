@@ -1331,11 +1331,12 @@ p {
   grid-template-areas:
     "welcome welcome welcome welcome welcome welcome welcome welcome welcome . . ."
     "brief brief brief brief brief brief brief brief brief brief brief brief"
-    "who who who who who who who home-do home-do home-do home-do home-do"
-    ". . . . . . . goals goals goals goals goals";
+    "who who who who who who who who who who who who"
+    "home-do home-do home-do home-do home-do home-do home-do home-do home-do home-do home-do home-do"
+    "goals goals goals goals goals goals goals goals goals goals goals goals";
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: start;
-  gap: 20px;
+  gap: 24px;
 }
 
 .home-welcome {
@@ -1587,12 +1588,14 @@ p {
 
 .home-who {
   grid-area: who;
-  margin-top: 8px;
+  width: 64%;
+  justify-self: start;
 }
 
 .home-do {
   grid-area: home-do;
-  margin-top: -8px;
+  width: 64%;
+  justify-self: start;
   background: #24485f;
 }
 
@@ -1602,7 +1605,8 @@ p {
 
 .home-goals {
   grid-area: goals;
-  margin-top: 15px;
+  width: 64%;
+  justify-self: start;
   background: #24485f;
 }
 
@@ -1629,12 +1633,20 @@ p {
 @media (max-width: 800px) {
   .home-world {
     grid-template-areas:
-      "welcome welcome"
-      "brief brief"
-      "who who"
-      "home-do goals";
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+      "welcome"
+      "brief"
+      "who"
+      "home-do"
+      "goals";
+    grid-template-columns: minmax(0, 1fr);
     gap: 17px;
+  }
+
+  .home-who,
+  .home-do,
+  .home-goals {
+    width: 94%;
+    justify-self: start;
   }
 
   .welcome-layout {
@@ -1657,17 +1669,6 @@ p {
     gap: 0 14px;
   }
 
-  .home-who {
-    margin-top: -7px;
-  }
-
-  .home-do {
-    margin-top: 0;
-  }
-
-  .home-goals {
-    margin-top: 12px;
-  }
 }
 
 @media (max-width: 560px) {
@@ -1728,18 +1729,18 @@ p {
   }
 
   .home-who {
-    width: 96%;
-    margin: 0;
+    width: 94%;
+    justify-self: start;
   }
 
   .home-do {
-    width: 92%;
-    justify-self: end;
+    width: 94%;
+    justify-self: start;
   }
 
   .home-goals {
-    width: 96%;
-    margin: -4px 0 0;
+    width: 94%;
+    justify-self: start;
   }
 
   .home-info-content {
