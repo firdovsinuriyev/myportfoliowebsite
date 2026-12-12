@@ -322,30 +322,6 @@ p {
   font-size: 1rem;
 }
 
-.home-socials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 17px;
-  margin-top: 16px;
-}
-
-.home-socials a {
-  color: #58777a;
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  text-decoration-color: #8ca99a;
-  text-underline-offset: 3px;
-}
-
-.home-socials a:hover {
-  color: #1c506b;
-}
-
-.home-socials a span {
-  margin-right: 3px;
-  color: #337c9a;
-}
-
 .profile-card {
   position: relative;
   width: min(100%, 270px);
@@ -1363,73 +1339,12 @@ p {
 }
 
 .player-name {
-  margin: 0 0 13px;
+  margin: 0 0 22px;
   color: #277ca5;
   font-family: var(--pixel);
-  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  font-size: clamp(1.5rem, 3.4vw, 2.3rem);
   line-height: 1.7;
   text-shadow: 2px 2px 0 #c6e7d5;
-}
-
-.home-socials {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 17px;
-}
-
-.home-social-link {
-  display: grid;
-  width: 43px;
-  height: 43px;
-  place-items: center;
-  border: 3px solid #264a60;
-  color: #244b60;
-  background: #e8edcf;
-  box-shadow: 3px 3px 0 rgba(25, 59, 85, 0.3);
-  clip-path: var(--cut-inner);
-  transition: transform 120ms ease, box-shadow 120ms ease;
-}
-
-.home-social-link:nth-child(2) {
-  background: #f0dfc7;
-}
-
-.home-social-link:nth-child(3) {
-  background: #cbe4e4;
-}
-
-.home-social-link:nth-child(4) {
-  background: #d7e7c7;
-}
-
-.home-social-link:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 rgba(25, 59, 85, 0.3);
-}
-
-.home-social-link:focus-visible {
-  outline: 3px solid #c17e49;
-  outline-offset: 4px;
-}
-
-.home-social-link svg {
-  width: 23px;
-  height: 23px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.9;
-}
-
-.home-social-link .icon-fill {
-  fill: currentColor;
-  stroke: none;
-}
-
-.home-social-link .icon-dot {
-  fill: currentColor;
 }
 
 .welcome-message {
