@@ -17,7 +17,7 @@ export const stops = [
   },
   {
     id: "university",
-    x: 1440,
+    x: 1389,
     label: "UNIVERSITY",
     game: false,
     text: { en: "", az: "" },
@@ -56,3 +56,26 @@ export const stops = [
     bubble: { en: "", az: "" }
   }
 ];
+
+export const taxiRideText = {
+  en: {
+    outbound: {
+      title: "Taxi",
+      text: "Off we go: next stop, the university."
+    },
+    return: {
+      title: "Heading back",
+      text: "Off we go: back to the start."
+    }
+  },
+  az: {
+    outbound: {
+      title: "Taksi",
+      text: "Yola düşürük: növbəti dayanacaq universitetdir."
+    },
+    return: {
+      title: "Geri qayıdırıq",
+      text: "Başlanğıca doğru yola düşürük."
+    }
+  }
+};

@@ -1,11 +1,11 @@
-import { stops } from "./data.js";
+import { stops, taxiRideText } from "./data.js";
 import { createScene } from "./scene.js";
 
 const root = document.querySelector(".journey");
 
 if (root) {
   const landmarks = [
-    { x: 170, label: "HOME", shape: "j-home" },
+    { x: 170, label: "HOME", shape: "j-home", chimney: true },
     { x: 400, label: "SCHOOL", shape: "j-school" },
     { x: 1250, label: "UNIVERSITY", shape: "j-university" },
     { x: 1880, label: "VOLUNTEERING", shape: "j-volunteering" },
@@ -15,8 +15,8 @@ if (root) {
 
   const landmarkMarkup = landmarks
     .map(
-      ({ x, label, shape }) =>
-        `<div class="j-landmark ${shape}" style="left:${x}px" data-label="${label}" aria-hidden="true"></div>`
+      ({ x, label, shape, chimney }) =>
+        `<div class="j-landmark ${shape}" style="left:${x}px" data-label="${label}" aria-hidden="true">${chimney ? '<span class="j-chimney"></span>' : ""}</div>`
     )
     .join("");
 
@@ -61,9 +61,6 @@ if (root) {
           ${decorationMarkup}
           ${landmarkMarkup}
           <div class="j-taxi-sign" style="left:680px" data-label="TAXI"></div>
-          <div class="j-stairs" style="left:1330px">
-            <span></span><span></span><span></span><span></span>
-          </div>
           <div class="j-taxi"><span class="j-taxi-window"></span><span class="j-taxi-wheel"></span></div>
           <div class="j-finish-flag" style="left:3010px"><span></span></div>
           <div class="j-hero" aria-hidden="true">
@@ -96,6 +93,9 @@ if (root) {
   const enterButton = root.querySelector(".j-enter");
   let language = "en";
   let activeStop = null;
+  let rideActive = false;
+  let rideHeadingBack = false;
+  let previousCard = null;
   let scene;
 
   const updateStop = (stop) => {
@@ -106,6 +106,14 @@ if (root) {
     speech.hidden = !stop.bubble[language];
     enterButton.hidden = !stop.game;
     enterButton.dataset.stopId = stop.id;
+  };
+
+  const updateTaxiCard = () => {
+    const copy = taxiRideText[language][rideHeadingBack ? "return" : "outbound"];
+    title.textContent = copy.title;
+    text.textContent = copy.text;
+    speech.hidden = true;
+    enterButton.hidden = true;
   };
 
   const setAutoLabel = (isWalking) => {
@@ -120,6 +128,31 @@ if (root) {
       updateStop(stop);
       setAutoLabel(false);
     },
+    onRideStart(direction) {
+      previousCard = {
+        stop: activeStop,
+        title: title.textContent,
+        text: text.textContent,
+        enterHidden: enterButton.hidden
+      };
+      rideActive = true;
+      rideHeadingBack = direction < 0;
+      setAutoLabel(false);
+      updateTaxiCard();
+    },
+    onRideEnd() {
+      rideActive = false;
+      if (previousCard?.stop) {
+        updateStop(previousCard.stop);
+      } else if (previousCard) {
+        title.textContent = previousCard.title;
+        text.textContent = previousCard.text;
+        enterButton.hidden = previousCard.enterHidden;
+      }
+      previousCard = null;
+      rideHeadingBack = false;
+      setAutoLabel(false);
+    },
     onVisit(stop, count) {
       score.textContent = String(Math.min(count, 5));
       root.querySelector(`[data-stop-chip="${stop.id}"]`)?.classList.add("is-visited");
@@ -132,7 +165,9 @@ if (root) {
       item.classList.toggle("is-active", item.dataset.language === language);
     });
 
-    if (activeStop) {
+    if (rideActive) {
+      updateTaxiCard();
+    } else if (activeStop) {
       updateStop(activeStop);
     }
   });
@@ -154,6 +189,10 @@ if (root) {
   window.addEventListener("pointercancel", releaseDirection);
 
   autoButton.addEventListener("click", () => {
+    if (rideActive) {
+      return;
+    }
+
     setAutoLabel(scene.toggleAutoWalk());
   });
 
@@ -172,6 +211,13 @@ if (root) {
 
   window.addEventListener("keydown", (event) => {
     const direction = keyDirections.get(event.code);
+    if (rideActive) {
+      if (direction || event.code === "Space") {
+        event.preventDefault();
+      }
+      return;
+    }
+
     if (direction) {
       event.preventDefault();
       scene.setDirection(direction);

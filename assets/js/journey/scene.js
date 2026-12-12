@@ -1,8 +1,15 @@
 const WORLD_WIDTH = 3150;
-const WALK_SPEED = 118;
-const TAXI_SPEED = 220;
+const WALK_SPEED = 150;
+const TAXI_SPEED = 280;
+const TAXI_START_X = 760;
+const TAXI_START_BOARD_X = 730;
+const TAXI_START_EXIT_X = 695;
+const TAXI_END_X = 1190;
+const TAXI_END_BOARD_X = 1220;
+const TAXI_END_EXIT_X = 1262;
+const TAXI_WAIT_MS = 700;
 
-export function createScene({ root, stops, onStop, onVisit }) {
+export function createScene({ root, stops, onStop, onVisit, onRideStart, onRideEnd }) {
   const stage = root.querySelector(".j-stage");
   const city = root.querySelector(".j-city");
   const hills = root.querySelector(".j-hills");
@@ -16,8 +23,13 @@ export function createScene({ root, stops, onStop, onVisit }) {
   let cameraX = 0;
   let heldDirection = 0;
   let autoWalking = false;
-  let taxiX = 690;
-  let taxiDirection = 1;
+  let ride = 0;
+  let rideDirection = 0;
+  let taxiAt = "start";
+  let rideStartedAt = 0;
+  let rideStartX = TAXI_START_X;
+  let rideTargetX = TAXI_END_X;
+  let taxiX = TAXI_START_X;
   let lastFrame = 0;
   const visited = new Set();
 
@@ -44,17 +56,25 @@ export function createScene({ root, stops, onStop, onVisit }) {
     onStop(stop);
   };
 
-  const liftAt = (x) => {
-    if (x >= 1330 && x <= 1458) {
-      const step = Math.min(4, Math.floor((x - 1330) / 32) + 1);
-      return step * 10;
-    }
+  const beginRide = (timestamp, direction) => {
+    ride = 1;
+    rideDirection = direction;
+    rideStartedAt = timestamp;
+    rideStartX = taxiX;
+    rideTargetX = taxiAt === "start" ? TAXI_END_X : TAXI_START_X;
+    heroX = taxiAt === "start" ? TAXI_START_BOARD_X : TAXI_END_BOARD_X;
+    heldDirection = 0;
+    autoWalking = false;
+    onRideStart(direction);
+  };
 
-    if (x > 1458 && x < 1548) {
-      return 40 * (1 - (x - 1458) / 90);
-    }
-
-    return 0;
+  const finishRide = () => {
+    ride = 0;
+    taxiAt = rideDirection > 0 ? "university" : "start";
+    taxiX = rideTargetX;
+    heroX = taxiAt === "university" ? TAXI_END_EXIT_X : TAXI_START_EXIT_X;
+    rideDirection = 0;
+    onRideEnd();
   };
 
   const render = (timestamp) => {
@@ -64,43 +84,68 @@ export function createScene({ root, stops, onStop, onVisit }) {
     const direction = autoWalking ? 1 : heldDirection;
     const moving = direction !== 0;
 
-    if (moving) {
+    if (moving && ride !== 1) {
       const target = targetInDirection(direction);
       const nextX = clamp(heroX + direction * WALK_SPEED * delta, 0, WORLD_WIDTH);
 
-      if (target && ((direction > 0 && nextX >= target.x) || (direction < 0 && nextX <= target.x))) {
+      const boardingAtStart =
+        taxiAt === "start" &&
+        direction > 0 &&
+        heroX <= TAXI_START_BOARD_X &&
+        nextX >= TAXI_START_BOARD_X;
+      const boardingAtUniversity =
+        taxiAt === "university" &&
+        direction < 0 &&
+        heroX >= TAXI_END_BOARD_X &&
+        nextX <= TAXI_END_BOARD_X;
+
+      if (ride === 0 && (boardingAtStart || boardingAtUniversity)) {
+        beginRide(timestamp, direction);
+      } else if (target && ((direction > 0 && nextX >= target.x) || (direction < 0 && nextX <= target.x))) {
         arriveAt(target);
       } else {
         heroX = nextX;
       }
     }
 
-    taxiX += taxiDirection * TAXI_SPEED * delta;
+    if (ride === 1) {
+      const drivingMs = Math.max(0, timestamp - rideStartedAt - TAXI_WAIT_MS);
+      const distance = TAXI_SPEED * drivingMs / 1000;
+      taxiX = rideDirection > 0
+        ? Math.min(rideTargetX, rideStartX + distance)
+        : Math.max(rideTargetX, rideStartX - distance);
 
-    if (taxiX >= 1150) {
-      taxiX = 1150;
-      taxiDirection = -1;
-    } else if (taxiX <= 690) {
-      taxiX = 690;
-      taxiDirection = 1;
+      if (rideDirection > 0 ? taxiX >= rideTargetX : taxiX <= rideTargetX) {
+        finishRide();
+      }
     }
 
     const stageWidth = stage.clientWidth;
-    cameraX = clamp(heroX - stageWidth * 0.3, 0, WORLD_WIDTH - stageWidth);
+    const cameraTargetX = ride === 1 ? taxiX : heroX;
+    cameraX = clamp(cameraTargetX - stageWidth * 0.3, 0, WORLD_WIDTH - stageWidth);
     city.style.transform = `translate3d(${-cameraX * 0.3}px, 0, 0)`;
     hills.style.transform = `translate3d(${-cameraX * 0.12}px, 0, 0)`;
     foreground.style.transform = `translate3d(${-cameraX}px, 0, 0)`;
     hero.style.left = `${heroX}px`;
 
-    const lift = liftAt(heroX);
-    hero.style.transform = `translateY(${-lift}px)`;
     sprite.style.transform = `translateY(${moving ? Math.sin(timestamp / 65) * 2 : 0}px)`;
     const shadowScale = 1 + (moving ? Math.abs(Math.sin(timestamp / 65)) * 0.08 : 0);
     shadow.style.transform = `scaleX(${shadowScale})`;
     shadow.style.opacity = moving ? "0.36" : "0.48";
-    hero.style.opacity = heroX >= 690 && heroX <= 1150 ? "0" : "1";
-    hero.setAttribute("aria-hidden", heroX >= 690 && heroX <= 1150 ? "true" : "false");
+    hero.style.visibility = ride === 1 ? "hidden" : "visible";
+    hero.setAttribute("aria-hidden", ride === 1 ? "true" : "false");
     taxi.style.left = `${taxiX}px`;
+    taxi.classList.toggle(
+      "is-driving",
+      ride === 1 && timestamp - rideStartedAt >= TAXI_WAIT_MS && taxiX !== rideTargetX
+    );
+    taxi.classList.toggle(
+      "is-driving-left",
+      ride === 1 &&
+        rideDirection < 0 &&
+        timestamp - rideStartedAt >= TAXI_WAIT_MS &&
+        taxiX !== rideTargetX
+    );
 
     requestAnimationFrame(render);
   };
@@ -109,12 +154,20 @@ export function createScene({ root, stops, onStop, onVisit }) {
 
   return {
     setDirection(direction) {
+      if (ride === 1) {
+        return;
+      }
+
       heldDirection = direction;
       if (direction !== 0) {
         autoWalking = false;
       }
     },
     toggleAutoWalk() {
+      if (ride === 1) {
+        return false;
+      }
+
       autoWalking = !autoWalking && heroX < stops[stops.length - 1].x;
       heldDirection = 0;
       return autoWalking;
