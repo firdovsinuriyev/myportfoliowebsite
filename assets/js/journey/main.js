@@ -42,7 +42,7 @@ if (root) {
   root.innerHTML = `
     <div class="journey-window window-panel">
       <div class="window-bar">
-        <span class="window-app"><span class="app-dot"></span> firdovsi-journey.exe</span>
+        <span class="window-app"><span class="app-dot"></span> My Space</span>
       </div>
       <div class="j-stage" aria-label="A pixel-art journey through the author's milestones">
         <div class="j-hud" aria-live="polite"><span aria-hidden="true">★</span> <span class="j-score">0</span>/5</div>
