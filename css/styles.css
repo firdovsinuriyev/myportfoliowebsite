@@ -976,7 +976,6 @@ p {
 }
 
 .chat-messages {
-  min-height: 235px;
   padding: 18px;
   background:
     linear-gradient(90deg, rgba(55, 102, 110, 0.06) 1px, transparent 1px) 0 0 / 8px 8px,
@@ -985,7 +984,7 @@ p {
 }
 
 .chat-date {
-  margin-bottom: 16px;
+  margin-bottom: 8px;
   color: #667d76;
   font-family: var(--mono);
   font-size: 0.56rem;
@@ -993,45 +992,9 @@ p {
   text-align: center;
 }
 
-.message-row {
-  display: flex;
-  align-items: flex-end;
-  gap: 9px;
-}
-
-.chat-mascot {
-  width: 39px;
-  height: 39px;
-  image-rendering: pixelated;
-}
-
-.chat-bubble {
-  position: relative;
-  max-width: 80%;
-  padding: 11px 13px 8px;
-  border: 3px solid #3d6471;
-  color: #315465;
-  background: #f8f5dd;
-  box-shadow: 3px 3px 0 #aabf95;
-  clip-path: var(--cut-inner);
-  font-size: 0.82rem;
-  font-weight: 800;
-  line-height: 1.6;
-}
-
-.message-time {
-  display: block;
-  margin-top: 4px;
-  color: #73847a;
-  font-family: var(--mono);
-  font-size: 0.55rem;
-  font-weight: 500;
-  text-align: right;
-}
-
 .visitor-note {
   width: fit-content;
-  margin: 16px auto 0;
+  margin: 8px auto 0;
   padding: 7px 10px;
   border: 2px dashed #70958b;
   color: #586f6c;
@@ -1339,7 +1302,6 @@ p {
   }
 
   .chat-messages {
-    min-height: 205px;
     padding: 14px 10px;
   }
 
@@ -1652,19 +1614,6 @@ p {
   min-height: min(36vh, 340px);
 }
 
-.floating-character {
-  position: absolute;
-  z-index: 1;
-  right: clamp(8px, 2vw, 24px);
-  bottom: 100%;
-  width: 64px;
-  height: 64px;
-  pointer-events: none;
-  image-rendering: pixelated;
-  filter: drop-shadow(3px 4px 0 rgba(25, 59, 85, 0.25));
-  transform: translateY(-1px);
-}
-
 @media (max-width: 800px) {
   .home-world {
     grid-template-areas:
@@ -1789,16 +1738,6 @@ p {
 
   .about-empty {
     min-height: 25vh;
-  }
-
-  .floating-character {
-    right: 7px;
-    width: 54px;
-    height: 54px;
-  }
-
-  .site-footer {
-    padding-right: 66px;
   }
 }
 
@@ -2329,7 +2268,6 @@ input {
   background-color: var(--client);
 }
 
-.chat-bubble,
 .visitor-note,
 .contact-link strong,
 .contact-link small {
@@ -2348,8 +2286,6 @@ input {
 }
 
 .site-footer {
-  position: relative;
-  inset: auto;
   display: flex;
   width: 100%;
   min-height: 48px;
@@ -2377,10 +2313,6 @@ input {
 
 .footer-links a {
   min-width: 0;
-}
-
-.floating-character {
-  z-index: 1;
 }
 
 :focus-visible {
@@ -2522,7 +2454,6 @@ input {
     background: rgba(255, 255, 255, 0.58);
   }
 
-  .chat-bubble,
   .visitor-note {
     border-color: var(--line);
     color: var(--ink);
@@ -2531,10 +2462,6 @@ input {
 
   .chat-compose {
     background: #312866;
-  }
-
-  .message-time {
-    color: #d7ceff;
   }
 
   .category-banner,
@@ -2581,6 +2508,7 @@ input {
   bottom: auto;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
+  filter: drop-shadow(3px 4px 0 rgba(25, 59, 85, 0.25));
   transform: none;
 }
 
