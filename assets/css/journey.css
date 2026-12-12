@@ -783,7 +783,7 @@
   font: 27px/1 var(--j-body);
 }
 
-.journey .j-game-card.is-matched .j-game-card-inner {
+.journey .j-game-card.is-matched .j-game-card-front {
   animation: j-game-match-pulse 1.1s ease-in-out infinite;
 }
 
@@ -864,7 +864,7 @@
 
 @keyframes j-game-match-pulse {
   50% {
-    filter: drop-shadow(0 0 10px #ffe576);
+    box-shadow: inset 0 2px 0 #fff, 0 0 12px 3px #ffe576;
   }
 }
 
@@ -905,7 +905,7 @@
     transition: none;
   }
 
-  .journey .j-game-card.is-matched .j-game-card-inner {
+  .journey .j-game-card.is-matched .j-game-card-front {
     animation: none;
   }
 

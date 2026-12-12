@@ -112,6 +112,8 @@ export function openGame(stopId, onWin, onClose) {
     second.button.classList.add("is-matched");
     first.button.classList.remove("is-flipped");
     second.button.classList.remove("is-flipped");
+    first.button.setAttribute("aria-pressed", "true");
+    second.button.setAttribute("aria-pressed", "true");
     first.button.disabled = true;
     second.button.disabled = true;
     const fact = document.createElement("li");
