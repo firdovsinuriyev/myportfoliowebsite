@@ -607,6 +607,13 @@
   box-shadow: inset 0 0 0 1px #fff;
 }
 
+.journey .j-stop-chip.is-completed {
+  border-color: #d3a231;
+  color: #644514;
+  background: #fff0a8;
+  box-shadow: inset 0 0 0 1px #fff, 0 0 7px rgba(255, 219, 98, 0.75);
+}
+
 .journey .j-controls {
   position: sticky;
   z-index: 12;
@@ -655,6 +662,222 @@
   display: none !important;
 }
 
+.journey .j-game-overlay {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(26, 19, 66, 0.72);
+}
+
+.journey .j-game-window {
+  display: flex;
+  width: min(430px, 100%);
+  height: min(820px, calc(100dvh - 32px));
+  min-height: 480px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 3px solid #3b2a88;
+  background: repeating-linear-gradient(90deg, #f7a8ca 0 18px, #f5bad3 18px 36px);
+  box-shadow: 0 8px 0 rgba(26, 19, 66, 0.55), 0 16px 40px rgba(20, 14, 53, 0.4);
+}
+
+.journey .j-game-bar {
+  z-index: 1;
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px 5px 12px;
+  border-bottom: 3px solid #342477;
+  color: #fff;
+  background: linear-gradient(90deg, #705bd4, #a18be9);
+  font: 8px/1.5 var(--j-px);
+}
+
+.journey .j-game-bar span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.journey .j-game-close {
+  display: grid;
+  width: 30px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 2px solid #402d8e;
+  color: #fff;
+  background: linear-gradient(#ed8bb0, #bd477f);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  font: 18px/1 var(--j-body);
+}
+
+.journey .j-game-content {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  overflow: auto;
+  padding: 20px 14px calc(18px + env(safe-area-inset-bottom, 0px));
+  background: repeating-linear-gradient(90deg, rgba(247, 168, 202, 0.9) 0 18px, rgba(245, 186, 211, 0.9) 18px 36px);
+}
+
+.journey .j-game-board {
+  display: grid;
+  width: min(100%, 360px);
+  flex: 0 0 auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  padding: 13px;
+  border: 4px solid #382788;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #7a64ec, #4d39bb);
+  box-shadow: 0 9px 0 #322275, inset 0 2px 0 rgba(255, 255, 255, 0.24);
+}
+
+.journey .j-game-board.is-three-pairs {
+  max-width: 290px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.journey .j-game-card {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  aspect-ratio: 1;
+  background: transparent;
+  cursor: pointer;
+  perspective: 700px;
+}
+
+.journey .j-game-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.35s;
+}
+
+.journey .j-game-card.is-flipped .j-game-card-inner {
+  transform: rotateY(180deg);
+}
+
+.journey .j-game-card-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid #6250b5;
+  border-radius: 9px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.journey .j-game-card-back {
+  background: linear-gradient(145deg, #d6cbff, #a997ef);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 0 3px 0 #8674c7;
+}
+
+.journey .j-game-card-back svg {
+  width: 42%;
+  height: 42%;
+}
+
+.journey .j-game-card-front {
+  transform: rotateY(180deg);
+  color: #5744a7;
+  background: linear-gradient(145deg, #fff, #e1d9ff);
+  box-shadow: inset 0 2px 0 #fff;
+  font: 27px/1 var(--j-body);
+}
+
+.journey .j-game-card.is-matched .j-game-card-inner {
+  animation: j-game-match-pulse 1.1s ease-in-out infinite;
+}
+
+.journey .j-game-card:focus-visible,
+.journey .j-game-close:focus-visible {
+  outline: 3px solid #ffe27b;
+  outline-offset: 3px;
+}
+
+.journey .j-game-lower {
+  display: grid;
+  width: min(100%, 360px);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.journey .j-game-chalkboard {
+  min-width: 0;
+  min-height: 110px;
+  max-height: 190px;
+  overflow: auto;
+  padding: 10px;
+  border: 8px solid #89572f;
+  background: #347153;
+  box-shadow: inset 0 0 0 2px #c18a4d, 0 4px 0 #56351f;
+  color: #fff9db;
+}
+
+.journey .j-game-chalkboard h2 {
+  margin: 0 0 7px;
+  color: #fff3bd;
+  font: 8px/1.5 var(--j-px);
+  letter-spacing: 0.08em;
+}
+
+.journey .j-game-chalkboard ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey .j-game-chalkboard li {
+  font: 12px/1.3 var(--j-body);
+  overflow-wrap: anywhere;
+}
+
+.journey .j-game-hero {
+  display: block;
+  width: 48px;
+  max-height: 118px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.journey .j-game-intro {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  color: #fff;
+  font: clamp(24px, 8vw, 40px)/1.2 var(--j-px);
+  pointer-events: none;
+  text-align: center;
+  text-shadow: 3px 3px 0 #37266f, -2px -2px 0 #37266f, 2px -2px 0 #37266f, -2px 2px 0 #37266f;
+  transform: translate(-50%, -50%);
+  animation: j-game-intro 2s ease-out forwards;
+  white-space: nowrap;
+}
+
 @keyframes j-cloud-drift {
   from {
     margin-left: -9px;
@@ -675,6 +898,19 @@
   }
 }
 
+@keyframes j-game-intro {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.2);
+  }
+}
+
+@keyframes j-game-match-pulse {
+  50% {
+    filter: drop-shadow(0 0 10px #ffe576);
+  }
+}
+
 @media (max-width: 360px) {
   .journey .j-controls {
     gap: 5px;
@@ -687,9 +923,38 @@
   }
 }
 
+@media (max-width: 600px) {
+  .journey .j-game-overlay {
+    padding: 0;
+  }
+
+  .journey .j-game-window {
+    width: min(430px, 100vw);
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  .journey .j-game-content {
+    gap: 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .journey .j-cloud {
     animation: none;
+  }
+
+  .journey .j-game-card-inner {
+    transition: none;
+  }
+
+  .journey .j-game-card.is-matched .j-game-card-inner {
+    animation: none;
+  }
+
+  .journey .j-game-intro {
+    animation: none;
+    opacity: 0;
   }
 
   .journey .j-control {

@@ -1,4 +1,5 @@
 import { stops, taxiRideText } from "./data.js";
+import { openGame } from "./game.js";
 import { createScene } from "./scene.js";
 
 const root = document.querySelector(".journey");
@@ -96,15 +97,19 @@ if (root) {
   let rideActive = false;
   let rideHeadingBack = false;
   let previousCard = null;
+  const completedGames = new Set();
   let scene;
 
   const updateStop = (stop) => {
     activeStop = stop;
     title.textContent = stop.label;
-    text.textContent = stop.text[language];
-    speech.textContent = stop.bubble[language];
-    speech.hidden = !stop.bubble[language];
-    enterButton.hidden = !stop.game;
+    const completed = completedGames.has(stop.id);
+    text.textContent = completed
+      ? stop.pairs.map((pair) => pair.text[language]).join(" • ")
+      : stop.text[language];
+    speech.textContent = completed ? "You win!" : stop.bubble[language];
+    speech.hidden = completed ? false : !stop.bubble[language];
+    enterButton.hidden = !stop.game || completed;
     enterButton.dataset.stopId = stop.id;
   };
 
@@ -153,8 +158,7 @@ if (root) {
       rideHeadingBack = false;
       setAutoLabel(false);
     },
-    onVisit(stop, count) {
-      score.textContent = String(Math.min(count, 5));
+    onVisit(stop) {
       root.querySelector(`[data-stop-chip="${stop.id}"]`)?.classList.add("is-visited");
     }
   });
@@ -197,8 +201,32 @@ if (root) {
   });
 
   enterButton.addEventListener("click", () => {
-    if (activeStop?.game) {
-      root.dispatchEvent(new CustomEvent("journey:enter", { detail: { stop: activeStop } }));
+    if (activeStop?.game && !completedGames.has(activeStop.id)) {
+      openGame(
+        activeStop.id,
+        (stopId) => {
+          const stop = stops.find((item) => item.id === stopId);
+          if (!stop?.game || !stop.pairs) {
+            throw new Error(`No completed game is defined for stop "${stopId}".`);
+          }
+
+          if (!completedGames.has(stopId)) {
+            const chip = root.querySelector(`[data-stop-chip="${stopId}"]`);
+            if (!chip) {
+              throw new Error(`The stop chip for "${stopId}" is missing.`);
+            }
+
+            completedGames.add(stopId);
+            score.textContent = String(completedGames.size);
+            chip.classList.add("is-completed");
+            chip.textContent = `★ ${stop.label}`;
+            chip.setAttribute("aria-label", `${stop.label}, completed`);
+          }
+
+          updateStop(stop);
+        },
+        () => enterButton.focus()
+      );
     }
   });
 
