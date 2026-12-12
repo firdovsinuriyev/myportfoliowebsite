@@ -25,6 +25,7 @@ The website consists of four pages:
 - Pixel-art companion character with a speech bubble on the home page.
 - Layout adapted for both desktop and mobile screens.
 - Navigation menu and the same footer, with a GitHub link, on every page.
+- Interactive "Journey" game, built with modular JavaScript (separate files for data, scene, game logic, and startup in `assets/js/journey/`) and its own stylesheet (`assets/css/journey.css`).
 - Project images and links to project videos.
 
 ## Projects
