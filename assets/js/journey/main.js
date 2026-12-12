@@ -1,4 +1,4 @@
-import { stops, taxiRideText } from "./data.js";
+import { intro, stops, taxiRideText } from "./data.js";
 import { openGame } from "./game.js";
 import { createScene } from "./scene.js";
 
@@ -99,14 +99,37 @@ if (root) {
     activeStop = stop;
     title.textContent = stop.label;
     const completed = completedGames.has(stop.id);
-    text.textContent = completed
+    const cardText = completed
       ? stop.pairs.map((pair) => pair.text).join(" • ")
       : stop.text;
+    if (stop.id === "end") {
+      const linkText = "Projects page";
+      const linkIndex = cardText.indexOf(linkText);
+      if (linkIndex < 0) {
+        throw new Error("The end card text is missing its Projects page link text.");
+      }
+
+      const link = document.createElement("a");
+      link.href = "projects.html";
+      link.textContent = linkText;
+      text.replaceChildren(
+        document.createTextNode(cardText.slice(0, linkIndex)),
+        link,
+        document.createTextNode(cardText.slice(linkIndex + linkText.length))
+      );
+    } else {
+      text.textContent = cardText;
+    }
     speech.textContent = completed ? "You win!" : stop.bubble;
     speech.hidden = completed ? false : !stop.bubble;
     enterButton.hidden = !stop.game || completed;
     enterButton.dataset.stopId = stop.id;
   };
+
+  title.textContent = intro.title;
+  text.textContent = intro.text;
+  speech.textContent = intro.bubble;
+  speech.hidden = !intro.bubble;
 
   const updateTaxiCard = () => {
     const copy = taxiRideText[rideHeadingBack ? "return" : "outbound"];
