@@ -1,0 +1,692 @@
+.journey {
+  --j-ink: #241a63;
+  --j-frame: #6a4fd1;
+  --j-soft: rgba(80, 50, 170, 0.3);
+  --j-client: #f8f4ff;
+  --j-px: var(--px);
+  --j-body: var(--body);
+  --j-sky-top: #71c9f3;
+  --j-sky-bottom: #d7f0ff;
+  --j-grass: #68a86a;
+  --j-road: #506b80;
+  --j-road-height: 94px;
+  width: min(100%, 430px);
+  margin: 0 auto 24px;
+  color: var(--j-ink);
+  font-family: var(--j-body);
+}
+
+.journey,
+.journey * {
+  box-sizing: border-box;
+}
+
+.journey .journey-window.window-panel {
+  width: 100%;
+  padding: 0 6px 6px;
+  overflow: visible;
+  clip-path: none;
+  filter: drop-shadow(4px 5px 0 rgba(25, 59, 85, 0.26));
+}
+
+.journey .window-bar {
+  border-radius: 7px 7px 0 0;
+}
+
+.journey .window-app {
+  min-width: 0;
+}
+
+.journey .j-language {
+  display: inline-flex;
+  min-width: 76px;
+  min-height: 26px;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 3px 6px;
+  border: 1px solid #1b3a5c;
+  border-radius: 2px;
+  color: #10243d;
+  background: linear-gradient(#f4f8fd, #b9cde4 50%, #9db8d6 51%, #cfe0f1);
+  box-shadow: inset 0 1px 0 #fff;
+  cursor: pointer;
+  font: 8px/1.5 var(--j-px);
+}
+
+.journey .j-language .is-active {
+  color: #7a3fa4;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.journey .j-stage {
+  position: relative;
+  height: 50vh;
+  height: clamp(300px, 50dvh, 460px);
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, var(--j-sky-top), #a6dcf8 58%, var(--j-sky-bottom));
+}
+
+.journey .j-clouds {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.journey .j-sun {
+  position: absolute;
+  z-index: 1;
+  top: 10%;
+  right: 12%;
+  width: 39px;
+  height: 39px;
+  background: #ffe88d;
+  box-shadow: 0 0 0 5px rgba(255, 232, 141, 0.22), 0 0 22px rgba(255, 238, 175, 0.7);
+  clip-path: polygon(25% 0, 75% 0, 75% 12%, 88% 12%, 88% 25%, 100% 25%, 100% 75%, 88% 75%, 88% 88%, 75% 88%, 75% 100%, 25% 100%, 25% 88%, 12% 88%, 12% 75%, 0 75%, 0 25%, 12% 25%, 12% 12%, 25% 12%);
+  pointer-events: none;
+}
+
+.journey .j-cloud {
+  position: absolute;
+  width: 74px;
+  height: 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.74);
+  filter: drop-shadow(0 3px 0 rgba(90, 150, 190, 0.12));
+  animation: j-cloud-drift 18s ease-in-out infinite alternate;
+}
+
+.journey .j-cloud::before,
+.journey .j-cloud::after {
+  position: absolute;
+  bottom: 6px;
+  border-radius: 50%;
+  background: inherit;
+  content: "";
+}
+
+.journey .j-cloud::before {
+  left: 13px;
+  width: 27px;
+  height: 27px;
+}
+
+.journey .j-cloud::after {
+  right: 12px;
+  width: 34px;
+  height: 34px;
+}
+
+.journey .j-cloud-one {
+  top: 16%;
+  left: 8%;
+}
+
+.journey .j-cloud-two {
+  top: 29%;
+  left: 57%;
+  transform: scale(0.78);
+  animation-delay: -7s;
+}
+
+.journey .j-cloud-three {
+  top: 9%;
+  left: 84%;
+  transform: scale(0.62);
+  animation-delay: -12s;
+}
+
+.journey .j-city,
+.journey .j-hills,
+.journey .j-foreground {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3150px;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.journey .j-city {
+  z-index: 2;
+  top: auto;
+  bottom: var(--j-road-height);
+  height: 230px;
+  background:
+    linear-gradient(90deg, transparent 0 14px, #6387a0 14px 58px, transparent 58px 100%) 0 56px / 76px 120px repeat-x,
+    linear-gradient(90deg, transparent 0 20px, #537a96 20px 82px, transparent 82px 100%) 24px 24px / 112px 152px repeat-x,
+    linear-gradient(90deg, transparent 0 30px, #6f91a5 30px 102px, transparent 102px 100%) 66px 0 / 132px 176px repeat-x;
+  opacity: 0.52;
+}
+
+.journey .j-hills {
+  z-index: 3;
+  top: auto;
+  bottom: calc(var(--j-road-height) - 6px);
+  height: 190px;
+  background:
+    radial-gradient(ellipse 440px 128px at 18% 100%, #72bd79 0 68%, transparent 69%),
+    radial-gradient(ellipse 560px 156px at 54% 100%, #5eaa6c 0 68%, transparent 69%),
+    radial-gradient(ellipse 470px 136px at 88% 100%, #79c27b 0 68%, transparent 69%);
+}
+
+.journey .j-foreground {
+  z-index: 4;
+}
+
+.journey .j-road {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--j-road-height);
+  border-top: 8px solid var(--j-grass);
+  background: linear-gradient(180deg, #6f8790 0 7px, var(--j-road) 7px 100%);
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.17);
+}
+
+.journey .j-road-line {
+  position: absolute;
+  top: 52px;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, #f8eab2 0 28px, transparent 28px 54px);
+  opacity: 0.9;
+}
+
+.journey .j-landmark {
+  position: absolute;
+  bottom: var(--j-road-height);
+  width: 122px;
+  height: 94px;
+  border: 4px solid #36576a;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(38, 91, 112, 0.2) 22px 26px),
+    #f0d99c;
+  box-shadow: 4px 4px 0 rgba(28, 62, 79, 0.22);
+}
+
+.journey .j-landmark::before {
+  position: absolute;
+  top: -25px;
+  right: -4px;
+  left: -4px;
+  height: 26px;
+  border: 4px solid #36576a;
+  background: #d77c65;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  content: "";
+}
+
+.journey .j-landmark::after,
+.journey .j-taxi-sign::after {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  padding: 4px 5px;
+  border: 2px solid #36576a;
+  color: #263d5a;
+  background: #fff3bd;
+  box-shadow: 2px 2px 0 rgba(28, 62, 79, 0.2);
+  content: attr(data-label);
+  font: 7px/1.5 var(--j-px);
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.journey .j-home {
+  width: 106px;
+  height: 86px;
+  background:
+    linear-gradient(90deg, transparent 0 18px, #82b8bc 18px 37px, transparent 37px 70px, #82b8bc 70px 88px, transparent 88px),
+    #f1d8a1;
+}
+
+.journey .j-home::before {
+  background: #e48669;
+}
+
+.journey .j-school {
+  width: 132px;
+  height: 108px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 20px, #8ec5c8 20px 31px, transparent 31px 43px),
+    #f4e3b2;
+}
+
+.journey .j-school::before {
+  top: -15px;
+  height: 16px;
+  background: #e9bd56;
+  clip-path: none;
+}
+
+.journey .j-university {
+  width: 166px;
+  height: 151px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 23px, #81b9c4 23px 34px, transparent 34px 43px),
+    #e8dfc7;
+}
+
+.journey .j-university::before {
+  top: -17px;
+  height: 18px;
+  background: #806bd1;
+  clip-path: none;
+}
+
+.journey .j-volunteering {
+  width: 146px;
+  height: 116px;
+  background:
+    linear-gradient(90deg, transparent 0 20px, #89c3b9 20px 44px, transparent 44px 70px, #89c3b9 70px 94px, transparent 94px),
+    #f5e2ad;
+}
+
+.journey .j-volunteering::before {
+  background: #6caa7c;
+}
+
+.journey .j-hobbies {
+  width: 132px;
+  height: 98px;
+  background:
+    linear-gradient(90deg, transparent 0 22px, #8ec5c8 22px 45px, transparent 45px 74px, #8ec5c8 74px 96px, transparent 96px),
+    #f5d9a1;
+}
+
+.journey .j-hobbies::before {
+  background: #de9d57;
+}
+
+.journey .j-skills {
+  width: 132px;
+  height: 112px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 23px, #82b8c5 23px 34px, transparent 34px 44px),
+    #e7e0c5;
+}
+
+.journey .j-skills::before {
+  top: -15px;
+  height: 16px;
+  background: #6c80cb;
+  clip-path: none;
+}
+
+.journey .j-taxi-sign {
+  position: absolute;
+  bottom: calc(var(--j-road-height) + 35px);
+  left: 680px;
+  width: 5px;
+  height: 76px;
+  background: #526e7c;
+}
+
+.journey .j-taxi-sign::after {
+  top: 0;
+  left: 2px;
+  background: #ffd650;
+  transform: translateX(-50%);
+}
+
+.journey .j-stairs {
+  position: absolute;
+  bottom: var(--j-road-height);
+  left: 1330px;
+  width: 128px;
+  height: 40px;
+}
+
+.journey .j-stairs span {
+  position: absolute;
+  bottom: 0;
+  width: 32px;
+  border: 3px solid #476d73;
+  background: #9dc47d;
+}
+
+.journey .j-stairs span:nth-child(1) {
+  left: 0;
+  height: 10px;
+}
+
+.journey .j-stairs span:nth-child(2) {
+  left: 32px;
+  height: 20px;
+}
+
+.journey .j-stairs span:nth-child(3) {
+  left: 64px;
+  height: 30px;
+}
+
+.journey .j-stairs span:nth-child(4) {
+  left: 96px;
+  height: 40px;
+}
+
+.journey .j-decoration {
+  position: absolute;
+  bottom: var(--j-road-height);
+}
+
+.journey .j-tree {
+  width: 27px;
+  height: 58px;
+  background: linear-gradient(90deg, transparent 0 9px, #78573c 9px 17px, transparent 17px), #609e68;
+  clip-path: polygon(50% 0, 100% 62%, 67% 62%, 100% 100%, 0 100%, 33% 62%, 0 62%);
+}
+
+.journey .j-lamp {
+  width: 7px;
+  height: 87px;
+  background: #53687a;
+}
+
+.journey .j-lamp::before {
+  position: absolute;
+  top: -4px;
+  left: -7px;
+  width: 21px;
+  height: 13px;
+  border: 3px solid #52687a;
+  background: #ffe58d;
+  box-shadow: 0 0 14px rgba(255, 238, 153, 0.8);
+  content: "";
+}
+
+.journey .j-taxi {
+  position: absolute;
+  z-index: 5;
+  bottom: 12px;
+  left: 690px;
+  width: 76px;
+  height: 37px;
+  border: 4px solid #705727;
+  background: #f6c83f;
+  box-shadow: inset 0 7px 0 #ffe27b;
+}
+
+.journey .j-taxi::before {
+  position: absolute;
+  top: -19px;
+  left: 17px;
+  width: 39px;
+  height: 19px;
+  border: 4px solid #705727;
+  background: #ffd653;
+  clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
+  content: "";
+}
+
+.journey .j-taxi-window {
+  position: absolute;
+  z-index: 1;
+  top: -14px;
+  left: 27px;
+  width: 22px;
+  height: 10px;
+  background: #93d6e5;
+  clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
+}
+
+.journey .j-taxi-wheel {
+  position: absolute;
+  right: 8px;
+  bottom: -8px;
+  left: 8px;
+  height: 12px;
+  background: radial-gradient(circle, #2c3948 0 5px, transparent 5.5px) 0 0 / 24px 12px repeat-x;
+}
+
+.journey .j-finish-flag {
+  position: absolute;
+  bottom: var(--j-road-height);
+  width: 5px;
+  height: 116px;
+  background: #526b79;
+}
+
+.journey .j-finish-flag span {
+  position: absolute;
+  top: 0;
+  left: 5px;
+  width: 47px;
+  height: 29px;
+  background: #ed6b65;
+  clip-path: polygon(0 0, 100% 18%, 0 42%, 100% 68%, 0 100%);
+}
+
+.journey .j-hero {
+  position: absolute;
+  z-index: 7;
+  bottom: 7px;
+  left: 44px;
+  width: 40px;
+  height: 76px;
+  pointer-events: none;
+  will-change: transform, left;
+}
+
+.journey .j-sprite {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 0;
+  display: block;
+  width: 40px;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.journey .j-shadow {
+  position: absolute;
+  bottom: -2px;
+  left: 5px;
+  width: 30px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(33, 48, 52, 0.52);
+  filter: blur(1px);
+  transform-origin: center;
+}
+
+.journey .j-speech {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  max-width: 150px;
+  padding: 6px 7px;
+  border: 2px solid var(--j-frame);
+  color: var(--j-ink);
+  background: var(--j-client);
+  box-shadow: 3px 3px 0 var(--j-soft);
+  font: 7px/1.6 var(--j-px);
+  overflow-wrap: anywhere;
+  transform: translateX(-50%);
+}
+
+.journey .j-speech::after {
+  position: absolute;
+  bottom: -7px;
+  left: calc(50% - 5px);
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--j-frame);
+  border-bottom: 2px solid var(--j-frame);
+  background: var(--j-client);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.journey .j-hud {
+  position: absolute;
+  z-index: 10;
+  top: 10px;
+  left: 10px;
+  padding: 7px 9px;
+  border: 2px solid #244767;
+  color: #fff7c8;
+  background: rgba(34, 63, 91, 0.8);
+  box-shadow: 2px 2px 0 rgba(25, 59, 85, 0.3);
+  font: 9px/1.5 var(--j-px);
+  text-shadow: 1px 1px #244767;
+}
+
+.journey .j-card {
+  min-height: 88px;
+  margin: 8px 0;
+  padding: 12px;
+  border: 2px solid #8a75d6;
+  background:
+    linear-gradient(rgba(140, 110, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140, 110, 255, 0.1) 1px, transparent 1px),
+    var(--j-client);
+  background-size: 16px 16px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.75), 3px 3px 0 rgba(36, 26, 99, 0.16);
+}
+
+.journey .j-card-title {
+  min-height: 1em;
+  margin: 0 0 7px;
+  color: #694db8;
+  font: 9px/1.7 var(--j-px);
+  overflow-wrap: anywhere;
+}
+
+.journey .j-card-text {
+  min-height: 1em;
+  margin: 0;
+  color: var(--j-ink);
+  font: 24px/1.15 var(--j-body);
+  overflow-wrap: anywhere;
+}
+
+.journey .j-enter {
+  min-height: 40px;
+  margin-top: 10px;
+  padding: 8px 14px;
+  border: 2px solid #4f4321;
+  color: #4a3913;
+  background: linear-gradient(#ffe785, #eab936);
+  box-shadow: 3px 3px 0 rgba(67, 55, 25, 0.28);
+  cursor: pointer;
+  font: 8px/1.6 var(--j-px);
+}
+
+.journey .j-stop-chips {
+  display: flex;
+  gap: 6px;
+  padding: 2px 1px 10px;
+  overflow-x: auto;
+  scrollbar-color: #8b75d7 #e5dcff;
+  scrollbar-width: thin;
+}
+
+.journey .j-stop-chip {
+  flex: 0 0 auto;
+  padding: 5px 7px;
+  border: 1px solid #9a8ad1;
+  color: #5e5791;
+  background: #eee9ff;
+  font: 6px/1.6 var(--j-px);
+  white-space: nowrap;
+}
+
+.journey .j-stop-chip.is-visited {
+  border-color: #697d39;
+  color: #273f2e;
+  background: #e6f4a8;
+  box-shadow: inset 0 0 0 1px #fff;
+}
+
+.journey .j-controls {
+  position: sticky;
+  z-index: 12;
+  bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: 8px;
+  padding: 8px;
+  border: 2px solid #2c436b;
+  background: linear-gradient(135deg, rgba(255, 226, 244, 0.94), rgba(162, 199, 255, 0.94));
+  box-shadow: 0 5px 14px rgba(31, 35, 83, 0.28);
+}
+
+.journey .j-control {
+  min-width: 0;
+  min-height: 56px;
+  padding: 8px 5px;
+  border: 2px solid #234761;
+  color: #fff;
+  background: linear-gradient(#79c4e7, #456ad0 52%, #3649aa 53%, #7165d0);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 2px 2px 0 rgba(22, 43, 82, 0.3);
+  cursor: pointer;
+  font: 9px/1.6 var(--j-px);
+  touch-action: none;
+  user-select: none;
+}
+
+.journey .j-control:hover,
+.journey .j-enter:hover,
+.journey .j-language:hover {
+  filter: brightness(1.08);
+}
+
+.journey .j-control:active {
+  transform: translate(1px, 1px);
+}
+
+.journey .j-control:focus-visible,
+.journey .j-enter:focus-visible,
+.journey .j-language:focus-visible {
+  outline: 3px solid #f2b632;
+  outline-offset: 2px;
+}
+
+.journey [hidden] {
+  display: none !important;
+}
+
+@keyframes j-cloud-drift {
+  from {
+    margin-left: -9px;
+  }
+
+  to {
+    margin-left: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .journey .j-controls {
+    gap: 5px;
+    padding: 6px;
+  }
+
+  .journey .j-control {
+    min-height: 52px;
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey .j-cloud {
+    animation: none;
+  }
+
+  .journey .j-control {
+    transition: none;
+  }
+}
